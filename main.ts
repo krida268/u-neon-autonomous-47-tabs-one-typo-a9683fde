@@ -1,9 +1,5 @@
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
-
-const tabCascadeExcuse =
-  "One letter was wrong in the deploy config, so tab 1 checked the fix, tab 2 checked tab 1, and by tab 47 I was proofreading my own obituary.";
-
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, "entry.txt"), tabCascadeExcuse, "utf8");
+import { mkdirSync as mkDirT, writeFileSync as putFileT } from "node:fs";
+const typoLineT = "I opened 47 tabs to fix one typo in the product name. Legal billed 6 hours and trademarked the typo; fixing it now would infringe.";
+const outDirT = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+mkDirT(outDirT, { recursive: true });
+putFileT(outDirT + "/entry.txt", typoLineT);
